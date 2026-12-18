@@ -1,0 +1,17 @@
+/* Sky Terminal: sky blue, black and white. */
+@define-color surface #000000;
+@define-color surface_top #080e16;
+@define-color outline #29445c;
+@define-color text #f2f7fc;
+@define-color muted #bdc8d5;
+@define-color blush #73c7ff;
+@define-color lavender #73c7ff;
+@define-color peach #ffffff;
+@define-color mint #73c7ff;
+@define-color selected_text #000000;
+@define-color selected_bg #73c7ff;
+@define-color audio_bg #080e16;
+@define-color network_bg #000000;
+@define-color battery_bg #000000;
+@define-color clock_bg #000000;
+@define-color power_bg #000000;

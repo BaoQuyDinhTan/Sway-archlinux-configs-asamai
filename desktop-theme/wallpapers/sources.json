@@ -1,0 +1,38 @@
+{
+  "mauve": {
+    "filename": "pixiv-mauve-57632806.png",
+    "title": "南の島の夕暮れ",
+    "artist": "monorisu",
+    "url": "https://www.pixiv.net/en/artworks/57632806",
+    "original_url": "https://i.pximg.net/img-original/img/2016/06/28/19/23/55/57632806_p0.png",
+    "published": "2016-06-28T10:23:00+00:00",
+    "width": 1486,
+    "height": 897,
+    "downloaded_from": "Pixiv original image CDN",
+    "selection": "People-free illustrated landscape; visually inspected."
+  },
+  "cream": {
+    "filename": "pixiv-cream-26394050.jpg",
+    "title": "桜並木2012",
+    "artist": "monorisu",
+    "url": "https://www.pixiv.net/en/artworks/26394050",
+    "original_url": "https://i.pximg.net/img-original/img/2012/04/07/01/35/25/26394050_p0.jpg",
+    "published": "2012-04-06T16:35:00+00:00",
+    "width": 1500,
+    "height": 1054,
+    "downloaded_from": "Pixiv original image CDN",
+    "selection": "People-free illustrated landscape; visually inspected."
+  },
+  "subtle": {
+    "filename": "pixiv-scenery-50109402.png",
+    "title": "丘の上の公園",
+    "artist": "monorisu",
+    "url": "https://www.pixiv.net/en/artworks/50109402",
+    "original_url": "https://i.pximg.net/img-original/img/2015/04/30/18/50/30/50109402_p0.png",
+    "published": "2015-04-30T09:50:00+00:00",
+    "width": 2522,
+    "height": 1781,
+    "downloaded_from": "Pixiv original image CDN",
+    "selection": "People-free illustrated landscape; visually inspected."
+  }
+}

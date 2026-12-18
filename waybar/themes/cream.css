@@ -1,0 +1,17 @@
+/* Sakura cream mood: coordinated desktop palette. */
+@define-color surface #fff5ef;
+@define-color surface_top #fffaf7;
+@define-color outline #dfb8cb;
+@define-color text #644557;
+@define-color muted #896579;
+@define-color blush #a43b70;
+@define-color lavender #785392;
+@define-color peach #945638;
+@define-color mint #3d755f;
+@define-color selected_text #59354b;
+@define-color selected_bg #edc1d6;
+@define-color audio_bg #f1e5f6;
+@define-color network_bg #e8f2eb;
+@define-color battery_bg #fbe4ed;
+@define-color clock_bg #f7dce8;
+@define-color power_bg #fff0df;

@@ -1,0 +1,18 @@
+* {
+    surface: #000000;
+    surface-top: #080e16;
+    outline: #29445c;
+    text: #f2f7fc;
+    muted: #bdc8d5;
+    blush: #73c7ff;
+    lavender: #73c7ff;
+    peach: #ffffff;
+    mint: #73c7ff;
+    selected-text: #000000;
+    selected-bg: #73c7ff;
+    audio-bg: #080e16;
+    network-bg: #000000;
+    battery-bg: #000000;
+    clock-bg: #000000;
+    power-bg: #000000;
+}

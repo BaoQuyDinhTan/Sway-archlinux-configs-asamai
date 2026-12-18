@@ -1,0 +1,17 @@
+/* Sakura mauve mood: coordinated desktop palette. */
+@define-color surface #302335;
+@define-color surface_top #3c2a41;
+@define-color outline #72536c;
+@define-color text #faeaf3;
+@define-color muted #d6b9cc;
+@define-color blush #f2b5d4;
+@define-color lavender #d9c4f4;
+@define-color peach #f5c8b4;
+@define-color mint #badfcd;
+@define-color selected_text #40283a;
+@define-color selected_bg #f0bbd5;
+@define-color audio_bg #382a47;
+@define-color network_bg #293b38;
+@define-color battery_bg #422b3c;
+@define-color clock_bg #482d41;
+@define-color power_bg #403036;

@@ -1,103 +1,131 @@
+/* Black surfaces, soft pink accents and white text. */
+@import "pink-theme.css";
+@define-color terminal_text #fff7fb;
+@define-color terminal_muted #c9b7c1;
+@define-color terminal_accent #f2b8d2;
+@define-color terminal_rule #4a303f;
+@define-color terminal_warning #ffffff;
+@define-color terminal_critical #ffffff;
+
 * {
+    font-family: "JetBrainsMono Nerd Font Mono", monospace;
+    font-size: 12px;
+    font-weight: 600;
+    min-height: 0;
     border: none;
     border-radius: 0;
-    font-family: "JetBrainsMono Nerd Font";
-    font-size: 14px;
-    min-height: 0;
+    box-shadow: none;
+    text-shadow: none;
+    background-image: none;
 }
 
 window#waybar {
-    background: transparent; /* Makes the bar floating */
-    color: #cdd6f4;
+    background: #000000;
+    color: @terminal_text;
+    border-bottom: none;
 }
 
 tooltip {
-    background: #1e1e2e;
-    border-radius: 10px;
-    border: 1px solid #cba6f7;
+    background: #000000;
+    color: @terminal_text;
+    border: 1px solid @terminal_rule;
 }
+tooltip label { padding: 12px 16px; }
 
-/* 1. Style the container (The pill shape) */
-#workspaces {
-    background-color: #1e1e2e;
-    margin: 0 5px;
-    border-radius: 15px;
-    border: 2px solid #11111b;
+#workspaces { padding: 0 8px; }
+#workspaces button#sway-workspace-__kanji_lens__ {
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: none;
+    font-size: 0;
+    color: transparent;
+    background: transparent;
+    box-shadow: none;
 }
-
-/* 2. Style the buttons inside */
+#workspaces button#sway-workspace-__kanji_lens__ label {
+    margin: 0;
+    padding: 0;
+    font-size: 0;
+}
 #workspaces button {
+    min-width: 22px;
     padding: 0 10px;
-    color: #cdd6f4;
-    border-radius: 15px; /* Make the hover effect rounded too */
+    margin: 0;
+    background: transparent;
+    color: @terminal_muted;
+    border-right: 1px solid #33232c;
+    border-bottom: 2px solid transparent;
 }
-
-/* 3. Style the active/focused workspace */
+#workspaces button label {
+    font-size: 14px;
+    font-weight: 800;
+    font-feature-settings: "tnum";
+}
+#workspaces button:last-child { border-right: none; }
+#workspaces button.visible { color: @terminal_text; }
 #workspaces button.focused {
-    color: #1e1e2e;
-    background-color: #a6e3a1; /* Green highlight for active */
+    color: #ffdae9;
+    background: #1c1118;
+    border-bottom-color: @terminal_accent;
+}
+#workspaces button.focused label { font-weight: 900; }
+#workspaces button.urgent {
+    color: @terminal_critical;
+    border-bottom-color: @terminal_critical;
+}
+#workspaces button:hover {
+    background: #24151d;
+    color: @terminal_accent;
 }
 
-#mode {
-    background: #f38ba8;
-    color: #1e1e2e;
-    border-radius: 10px;
-    padding: 0 10px;
-    margin-right: 10px;
-}
-
-/* The "Pill" Styling for modules */
-#clock, #pulseaudio, #network, #battery, #tray {
-    background-color: #1e1e2e;
-    padding: 0 15px;
-    margin: 0 5px;
-    border-radius: 15px;
-    color: #cdd6f4;
-    border: 2px solid #11111b;
-}
-
+/* Short vertical rules separate modules without making individual boxes. */
+#mode,
+#custom-power,
+#pulseaudio,
+#network,
+#battery,
+#tray,
 #clock {
-    color: #fab387; /* Peach color for time */
+    background: transparent;
+    color: @terminal_text;
+    padding: 0 11px;
+    margin: 3px 0;
+    border-left: 1px solid @terminal_rule;
 }
-
-#pulseaudio {
-    color: #89b4fa; /* Blue for audio */
+#custom-power { border-left: none; color: @terminal_text; }
+#pulseaudio, #network, #battery { color: @terminal_text; }
+/* Strong monospace readings, separate from the softer clock numerals. */
+#custom-power, #pulseaudio, #network, #battery {
+    font-family: "JetBrainsMono Nerd Font Mono", monospace;
+    font-size: 13px;
+    font-weight: 800;
+    font-feature-settings: "tnum";
+    margin: 0;
 }
-
-#network {
-    color: #a6e3a1; /* Green for network */
+/* White hours and soft pink minutes. */
+#clock {
+    color: @terminal_text;
+    font-family: "Adwaita Sans", sans-serif;
+    font-size: 15px;
+    font-weight: 900;
+    font-feature-settings: "tnum";
+    padding-right: 12px;
+    margin: 1px 0;
 }
+#pulseaudio.muted { color: @terminal_muted; }
+#network.disconnected, #network.disabled { color: @terminal_warning; }
+#battery.charging, #battery.plugged, #battery.full { color: @terminal_text; }
+#battery.warning:not(.charging):not(.plugged):not(.full) { color: @terminal_warning; }
+#battery.critical:not(.charging):not(.plugged):not(.full),
+#mode { color: @terminal_critical; font-weight: 700; }
+#battery.critical:not(.charging):not(.plugged):not(.full),
+#workspaces button.urgent { background: #34202b; }
+#tray { margin: 1px 0; }
+#tray image { margin: 0; padding: 0; }
+#tray > .passive { -gtk-icon-effect: dim; }
+#tray > .needs-attention { -gtk-icon-effect: highlight; }
 
-#battery {
-    color: #f38ba8; /* Red/Pink for battery */
-}
-
-#battery.charging {
-    color: #a6e3a1;
-}
-
-#battery.critical {
-    background-color: #f38ba8;
-    color: #1e1e2e;
-    animation-name: blink;
-    animation-duration: 0.5s;
-    animation-timing-function: linear;
-    animation-iteration-count: infinite;
-    animation-direction: alternate;
-}
-
-@keyframes blink {
-    to {
-        background-color: #ffffff;
-    }
-}
-
-#power-profiles-daemon {
-    background-color: #1e1e2e;
-    padding: 0 15px;
-    margin: 0 5px;
-    border-radius: 15px;
-    color: #fab387; /* Peach color */
-    border: 2px solid #11111b;
-}
-
+#clock:hover, #battery:hover, #pulseaudio:hover, #network:hover,
+#custom-power:hover, #mode:hover { color: @terminal_text; background: #24151d; }

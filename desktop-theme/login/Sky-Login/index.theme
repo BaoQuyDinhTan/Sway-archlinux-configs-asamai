@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Sky Login
+Comment=Black and sky blue LightDM login theme
+
+[X-GNOME-Metatheme]
+GtkTheme=Sky-Login
+IconTheme=Adwaita

@@ -1,0 +1,125 @@
+/* Pink Terminal network menu: flat black, square edges and soft pink accents. */
+* {
+    font: "JetBrainsMono Nerd Font Mono 11";
+    background-color: transparent;
+    text-color: #fff7fb;
+    border-color: #4a303f;
+}
+
+window {
+    width: 392px;
+    location: northeast;
+    anchor: northeast;
+    x-offset: -196px;
+    y-offset: 8px;
+    transparency: "real";
+    background-color: #000000;
+    border: 1px;
+    border-color: #4a303f;
+    border-radius: 0px;
+    padding: 12px;
+}
+
+mainbox {
+    children: [ textbox-title, message, inputbar, listview ];
+    spacing: 0px;
+}
+
+textbox-title {
+    expand: false;
+    content: "NETWORK";
+    font: "JetBrainsMono Nerd Font Mono Bold 13";
+    text-color: #ffdae9;
+    border: 0px 0px 0px 2px;
+    border-color: #f2b8d2;
+    padding: 2px 4px 6px 10px;
+}
+
+message {
+    expand: false;
+    padding: 0px 2px 9px 10px;
+    border: 0px 0px 1px 0px;
+    border-color: #4a303f;
+}
+
+textbox {
+    font: "JetBrainsMono Nerd Font Mono 9";
+    text-color: #c9b7c1;
+}
+
+inputbar {
+    expand: false;
+    children: [ prompt, entry ];
+    spacing: 8px;
+    margin: 8px 0px 6px;
+    padding: 7px 9px;
+    border: 1px;
+    border-color: #33232c;
+    border-radius: 0px;
+    background-color: #100b0e;
+}
+
+prompt {
+    font: "JetBrainsMono Nerd Font Mono Bold 11";
+    text-color: #f2b8d2;
+    vertical-align: 0.5;
+}
+
+entry {
+    placeholder: "Search…";
+    placeholder-color: #c9b7c1;
+    vertical-align: 0.5;
+    text-color: #fff7fb;
+}
+
+listview {
+    columns: 1;
+    lines: 7;
+    fixed-height: false;
+    dynamic: true;
+    scrollbar: true;
+    spacing: 0px;
+    padding: 0px;
+}
+
+scrollbar {
+    width: 4px;
+    handle-width: 4px;
+    handle-color: #f2b8d2;
+    border-radius: 0px;
+    background-color: #100b0e;
+}
+
+element {
+    children: [ element-icon, element-text ];
+    spacing: 10px;
+    padding: 10px 8px;
+    margin: 0px 0px 2px;
+    border: 1px;
+    border-color: rgba(0, 0, 0, 0);
+    border-radius: 0px;
+    background-color: #000000;
+    cursor: pointer;
+}
+
+element normal.active, element alternate.active {
+    background-color: #1c1118;
+    border-color: #4a303f;
+}
+
+element selected.normal, element selected.active {
+    background-color: #34202b;
+    border-color: #f2b8d2;
+    text-color: #fff7fb;
+}
+
+element-icon {
+    size: 28px;
+    vertical-align: 0.5;
+}
+
+element-text {
+    text-color: inherit;
+    vertical-align: 0.5;
+    highlight: bold;
+}

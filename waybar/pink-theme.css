@@ -1,0 +1,17 @@
+/* Local top bar palette; stays in place when the desktop theme is regenerated. */
+@define-color surface #000000;
+@define-color surface_top #100b0e;
+@define-color outline #4a303f;
+@define-color text #fff7fb;
+@define-color muted #c9b7c1;
+@define-color blush #f2b8d2;
+@define-color lavender #f2b8d2;
+@define-color peach #ffdae9;
+@define-color mint #e6bfd2;
+@define-color selected_text #000000;
+@define-color selected_bg #f2b8d2;
+@define-color audio_bg #100b0e;
+@define-color network_bg #000000;
+@define-color battery_bg #000000;
+@define-color clock_bg #000000;
+@define-color power_bg #000000;

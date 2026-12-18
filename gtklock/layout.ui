@@ -1,0 +1,213 @@
+<interface>
+  <object class="GtkBox" id="window-box">
+    <property name="name">window-box</property>
+    <property name="margin">40</property>
+    <property name="halign">fill</property>
+    <property name="valign">center</property>
+    <property name="orientation">vertical</property>
+    <property name="spacing">24</property>
+    <child>
+      <object class="GtkBox" id="info-box">
+        <property name="name">info-box</property>
+        <property name="halign">center</property>
+        <property name="valign">start</property>
+        <property name="orientation">vertical</property>
+        <property name="spacing">5</property>
+        <child>
+          <object class="GtkImage" id="lock-icon">
+            <property name="name">lock-icon</property>
+            <property name="icon-name">system-lock-screen-symbolic</property>
+            <property name="pixel-size">22</property>
+            <property name="margin-bottom">12</property>
+          </object>
+        </child>
+        <child>
+          <object class="GtkBox" id="time-box">
+            <property name="name">time-box</property>
+            <property name="halign">center</property>
+            <property name="orientation">vertical</property>
+            <child>
+              <object class="GtkLabel" id="clock-label">
+                <property name="name">clock-label</property>
+                <property name="halign">center</property>
+                <property name="justify">center</property>
+                <attributes>
+                  <attribute name="foreground" value="#f0f9ff" start="0" end="1" />
+                  <attribute name="foreground" value="#dcefff" start="1" end="2" />
+                  <attribute name="foreground" value="#a8ddff" start="3" end="4" />
+                  <attribute name="foreground" value="#80c9ff" start="4" end="5" />
+                </attributes>
+              </object>
+            </child>
+            <child>
+              <object class="GtkLabel" id="date-label">
+                <property name="name">date-label</property>
+                <property name="halign">center</property>
+              </object>
+            </child>
+          </object>
+        </child>
+      </object>
+    </child>
+    <child>
+      <object class="GtkRevealer" id="body-revealer">
+        <property name="transition-type">none</property>
+        <property name="reveal-child">True</property>
+        <property name="halign">center</property>
+        <property name="valign">center</property>
+        <child>
+          <object class="GtkGrid" id="body-grid">
+            <property name="row-spacing">14</property>
+            <property name="column-spacing">12</property>
+            <!-- Balance the arrow button so the entry itself is centered. -->
+            <child>
+              <object class="GtkBox" id="input-balance" />
+              <packing>
+                <property name="left-attach">0</property>
+                <property name="top-attach">1</property>
+              </packing>
+            </child>
+            <child>
+              <object class="GtkBox" id="user-profile">
+                <property name="name">user-profile</property>
+                <property name="halign">center</property>
+                <property name="orientation">vertical</property>
+                <property name="spacing">10</property>
+                <child>
+                  <object class="GtkBox" id="user-avatar">
+                    <property name="name">user-avatar</property>
+                    <property name="halign">center</property>
+                    <property name="valign">center</property>
+                    <property name="can-focus">False</property>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkLabel" id="input-label">
+                    <property name="name">input-label</property>
+                    <property name="label" translatable="yes">asamai</property>
+                    <property name="halign">center</property>
+                  </object>
+                </child>
+              </object>
+              <packing>
+                <property name="left-attach">0</property>
+                <property name="top-attach">0</property>
+                <property name="width">3</property>
+              </packing>
+            </child>
+            <child>
+              <object class="GtkEntry" id="input-field">
+                <property name="name">input-field</property>
+                <property name="width-request">320</property>
+                <property name="visibility">0</property>
+                <property name="caps-lock-warning">0</property>
+                <property name="input-purpose">password</property>
+                <property name="secondary-icon-name" />
+                <property name="placeholder-text">Nhập mật khẩu</property>
+                <property name="invisible-char">•</property>
+                <property name="invisible-char-set">True</property>
+                <property name="primary-icon-name">system-lock-screen-symbolic</property>
+                <property name="secondary-icon-activatable">False</property>
+                <signal name="activate" handler="window_pw_check" />
+              </object>
+              <packing>
+                <property name="left-attach">1</property>
+                <property name="top-attach">1</property>
+                <property name="width">1</property>
+              </packing>
+            </child>
+            <child>
+              <object class="GtkRevealer" id="message-revealer">
+                <property name="transition-type">none</property>
+                <property name="no-show-all">1</property>
+                <child>
+                  <object class="GtkScrolledWindow" id="message-scrolled-window">
+                    <property name="hscrollbar-policy">never</property>
+                    <property name="max-content-height">256</property>
+                    <property name="propagate-natural-height">1</property>
+                    <child>
+                      <object class="GtkViewport">
+                        <child>
+                          <object class="GtkBox" id="message-box">
+                            <property name="orientation">vertical</property>
+                            <property name="homogeneous">1</property>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+              </object>
+              <packing>
+                <property name="left-attach">0</property>
+                <property name="top-attach">3</property>
+                <property name="width">3</property>
+              </packing>
+            </child>
+            <child>
+              <object class="GtkBox">
+                <property name="halign">center</property>
+                <property name="spacing">5</property>
+                <child>
+                  <object class="GtkLabel" id="warning-label">
+                    <property name="name">warning-label</property>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkLabel" id="error-label">
+                    <property name="name">error-label</property>
+                  </object>
+                </child>
+              </object>
+              <packing>
+                <property name="left-attach">0</property>
+                <property name="top-attach">4</property>
+                <property name="width">3</property>
+              </packing>
+            </child>
+            <child>
+              <object class="GtkButton" id="unlock-button">
+                <property name="name">unlock-button</property>
+                <property name="tooltip-text">Mở khóa</property>
+                <property name="halign">center</property>
+                <property name="valign">center</property>
+                <style>
+                  <class name="suggested-action" />
+                </style>
+                <signal name="clicked" handler="window_pw_check" />
+                <child>
+                  <object class="GtkImage">
+                    <property name="icon-name">go-next-symbolic</property>
+                    <property name="pixel-size">20</property>
+                  </object>
+                </child>
+              </object>
+              <packing>
+                <property name="left-attach">2</property>
+                <property name="top-attach">1</property>
+              </packing>
+            </child>
+            <child>
+              <object class="GtkLabel" id="hint-label">
+                <property name="name">hint-label</property>
+                <property name="label">Nhấn Enter để mở khóa</property>
+              </object>
+              <packing>
+                <property name="left-attach">0</property>
+                <property name="top-attach">2</property>
+                <property name="width">3</property>
+              </packing>
+            </child>
+          </object>
+        </child>
+      </object>
+    </child>
+  </object>
+  <object class="GtkSizeGroup" id="input-side-widths">
+    <property name="mode">horizontal</property>
+    <widgets>
+      <widget name="input-balance" />
+      <widget name="unlock-button" />
+    </widgets>
+  </object>
+</interface>

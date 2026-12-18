@@ -1,0 +1,20 @@
+ignore-empty-password
+show-failed-attempts
+color=000000
+font=Adwaita Sans
+font-size=20
+indicator-radius=62
+indicator-thickness=6
+inside-color=000000dd
+ring-color=29445c
+key-hl-color=73c7ff
+bs-hl-color=73c7ff
+inside-ver-color=080e16ee
+ring-ver-color=73c7ff
+inside-wrong-color=000000ee
+ring-wrong-color=ffffff
+text-color=f2f7fc
+text-ver-color=f2f7fc
+text-wrong-color=ffffff
+line-color=00000000
+separator-color=00000000

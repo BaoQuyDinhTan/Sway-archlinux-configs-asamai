@@ -1,0 +1,16 @@
+# Private or generated local files that should never be committed
+__pycache__/
+*.pyc
+waybar/calendar/
+waybar/calendar-lib/
+waybar/backups/
+waybar/previews/
+desktop-theme/backups/
+desktop-theme/previews/
+desktop-theme/previous-generated-previews/
+desktop-theme/unused-generated-drafts/
+desktop-theme/wallpaper-alternatives/
+network-menu/backup-*/
+network-menu/latest-backup
+gtklock/avatar.jpeg
+*.bak-*

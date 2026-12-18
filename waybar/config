@@ -1,65 +1,106 @@
 {
     "layer": "top",
     "position": "top",
-    "margin-top": 1,
-    "margin-left": 1,
-    "margin-right": 1,
-    "height": 10,
-    "modules-left": ["sway/workspaces", "sway/mode"],
+    "margin-top": 0,
+    "margin-left": 0,
+    "margin-right": 0,
+    "height": 24,
+    "modules-left": [
+        "sway/workspaces",
+        "sway/mode"
+    ],
     "modules-center": [],
-    "modules-right": ["power-profiles-daemon", "pulseaudio", "network", "battery", "tray", "clock"],
-
-    // Module Configuration
+    "modules-right": [
+        "custom/power",
+        "pulseaudio",
+        "network",
+        "battery",
+        "tray",
+        "clock"
+    ],
     "sway/workspaces": {
         "disable-scroll": true,
         "all-outputs": true,
         "format": "{name}"
     },
     "clock": {
-        // %a = Day name (Mon), %b = Month (Feb), %d = Day (03)
-        "format": " {:%a, %b %d  %H:%M}",
-        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{:%d %H:%M}</small></tt>"
+        "format": "<span font_family=\"JetBrainsMono Nerd Font Mono\" size=\"smaller\" weight=\"700\" foreground=\"#d9bccb\">{0:%a} · <span size=\"larger\" weight=\"800\" foreground=\"#ffdae9\">{0:%d}</span> {0:%b}</span><span foreground=\"#4a303f\" weight=\"500\">  │  </span><span foreground=\"#fff7fb\">{0:%H}</span><span foreground=\"#eed3df\">:</span><span foreground=\"#f2b8d2\">{0:%M}</span>",
+        "tooltip-format": "<span size=\"large\"><b>{:%A, %d %B %Y}</b></span>\n\n<span font_family=\"JetBrainsMono Nerd Font Mono\">{calendar}</span>",
+        "calendar": {
+            "mode": "month",
+            "iso8601": true,
+            "format": {
+                "months": "<b>{}</b>",
+                "weekdays": "<b>{}</b>",
+                "today": "<b><u>{}</u></b>"
+            }
+        }
     },
     "pulseaudio": {
-	"format-bluetooth": "{icon} {volume}%",
-        "format-bluetooth-muted": "  Muted",
-        "format": "{icon}  {volume}%",
-        "format-muted": "  Muted",
+        "format-bluetooth": "<span font_family=\"JetBrainsMono Nerd Font Propo\" size=\"10752\" foreground=\"#f2b8d2\">󰋋 󰂯</span> {volume}<span size=\"smaller\" weight=\"600\" foreground=\"#c9b7c1\">%</span>",
+        "format-bluetooth-muted": "<span font_family=\"JetBrainsMono Nerd Font Propo\" size=\"10752\" foreground=\"#f2b8d2\">󰟎 󰂯</span> mute",
+        "format": "<span font_family=\"JetBrainsMono Nerd Font Propo\" size=\"10752\" foreground=\"#f2b8d2\">{icon}</span> {volume}<span size=\"smaller\" weight=\"600\" foreground=\"#c9b7c1\">%</span>",
+        "format-muted": "<span font_family=\"JetBrainsMono Nerd Font Propo\" size=\"10752\" foreground=\"#f2b8d2\">󰖁</span> mute",
+        "tooltip-format": "<b>AUDIO</b>\n\nVolume: {volume}%\nOutput: {desc}\n\nScroll: adjust volume\nRight-click: sound settings",
         "format-icons": {
-            "default": ["", "", ""]
+            "headphone": "󰋋",
+            "headset": "󰋎",
+            "hands-free": "󰋎",
+            "default": [
+                "󰕿",
+                "󰖀",
+                "󰕾"
+            ]
         },
-        "on-click": "pavucontrol"
+        "on-click-right": "pavucontrol"
     },
     "network": {
-        "format-wifi": "  {essid}",
-        "format-ethernet": " Connected",
-        "format-disconnected": "⚠ Disconnected",
+        "format-wifi": "<span font_family=\"JetBrainsMono Nerd Font Propo\" size=\"10752\" foreground=\"#f2b8d2\">󰖩</span> {signalStrength}<span size=\"smaller\" weight=\"600\" foreground=\"#c9b7c1\">%</span>",
+        "format-ethernet": "<span font_family=\"JetBrainsMono Nerd Font Propo\" size=\"10752\" foreground=\"#f2b8d2\">󰈀</span>",
+        "format-disconnected": "<span font_family=\"JetBrainsMono Nerd Font Propo\" size=\"10752\" foreground=\"#f2b8d2\">󰖪</span>",
         "tooltip-format": "{ifname}: {ipaddr}",
-	"on-click": "nmtui"
+        "tooltip-format-wifi": "<b>WI-FI</b>\n\n{essid}\nSignal: {signalStrength}%\nAddress: {ipaddr}\nInterface: {ifname}\n\nRight-click: manage connections",
+        "tooltip-format-disconnected": "<b>NETWORK</b>\n\nDisconnected\n\nRight-click: manage connections",
+        "on-click-right": "/usr/bin/python3 /home/asamai/.config/network-menu/menu.py",
+        "tooltip-format-ethernet": "<b>ETHERNET</b>\n\nAddress: {ipaddr}\nInterface: {ifname}\n\nRight-click: manage connections",
+        "format-linked": "<span font_family=\"JetBrainsMono Nerd Font Propo\" size=\"10752\" foreground=\"#f2b8d2\">󰈀</span> …",
+        "format-disabled": "<span font_family=\"JetBrainsMono Nerd Font Propo\" size=\"10752\" foreground=\"#f2b8d2\">󰖪</span>"
     },
     "battery": {
         "states": {
             "warning": 30,
             "critical": 15
         },
-        "format": "{icon}  {capacity}%",
-        "format-charging": " {capacity}%",
-        "format-icons": ["", "", "", "", ""]
-    },
-    "power-profiles-daemon": {
- 	 "format": "{icon}",
-	  "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
-	  "tooltip": true,
-	  "format-icons": {
-	    "default": "",
-	    "performance": "Performance ",
-	    "balanced": "Balanced ",
-	    "power-saver": "Power-save "
-    		}
+        "format": "<span font_family=\"JetBrainsMono Nerd Font Propo\" size=\"10752\" foreground=\"#f2b8d2\">󱈐</span> {capacity}<span size=\"smaller\" weight=\"600\" foreground=\"#c9b7c1\">%</span>",
+        "format-charging": "<span font_family=\"JetBrainsMono Nerd Font Propo\" size=\"10752\" foreground=\"#f2b8d2\">󰂄</span> {capacity}<span size=\"smaller\" weight=\"600\" foreground=\"#c9b7c1\">%</span>",
+        "format-plugged": "<span font_family=\"JetBrainsMono Nerd Font Propo\" size=\"10752\" foreground=\"#f2b8d2\">󱈏</span> {capacity}<span size=\"smaller\" weight=\"600\" foreground=\"#c9b7c1\">%</span>",
+        "tooltip-format": "<b>BATTERY</b>\n\nBattery: {capacity}%\nRemaining: {time}\nPower: {power:.1f} W\nHealth: {health}%",
+        "tooltip-format-charging": "Charging: {capacity}%\nTime to full: {time}\nPower: {power:.1f} W\nHealth: {health}%",
+        "tooltip-format-plugged": "AC power: {capacity}%\nHealth: {health}%",
+        "tooltip-format-full": "Fully charged\nHealth: {health}%",
+        "format-full": "<span font_family=\"JetBrainsMono Nerd Font Propo\" size=\"10752\" foreground=\"#f2b8d2\">󰁹</span> {capacity}<span size=\"smaller\" weight=\"600\" foreground=\"#c9b7c1\">%</span>"
     },
     "tray": {
-        "icon-size": 18,
-        "spacing": 10
+        "icon-size": 14,
+        "spacing": 8,
+        "icons": {
+            "blueman": "/home/asamai/.config/waybar/icons/bluetooth.svg",
+            "Fcitx": "/home/asamai/.config/waybar/icons/keyboard.svg",
+            "fcitx": "/home/asamai/.config/waybar/icons/keyboard.svg",
+            "fcitx5": "/home/asamai/.config/waybar/icons/keyboard.svg",
+            "Teams for Linux_status_icon_1": "/home/asamai/.config/waybar/icons/teams.svg"
+        }
     },
-
+    "margin-bottom": 0,
+    "spacing": 0,
+    "reload_style_on_change": true,
+    "custom/power": {
+        "exec": "/usr/bin/python3 /home/asamai/.config/waybar/power-profile.py",
+        "return-type": "json",
+        "interval": 5,
+        "on-click-right": "/usr/bin/python3 /home/asamai/.config/waybar/power-profile.py --cycle",
+        "tooltip": true,
+        "on-click": "/usr/bin/python3 /home/asamai/.config/waybar/power-profile.py --menu",
+        "signal": 9
+    }
 }

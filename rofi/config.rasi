@@ -1,0 +1,13 @@
+
+configuration {
+    modi: "drun,run";
+    show-icons: true;
+    drun-display-format: "{name}";
+    display-drun: "Apps";
+    display-run: "Run";
+    font: "JetBrainsMono Nerd Font Mono Medium 11";
+    matching: "fuzzy";
+    sort: true;
+}
+
+@theme "cute.rasi"

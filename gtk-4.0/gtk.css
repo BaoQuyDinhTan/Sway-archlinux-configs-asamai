@@ -1,0 +1,61 @@
+@define-color theme_bg_color #000000;
+@define-color theme_fg_color #f2f7fc;
+@define-color theme_base_color #080e16;
+@define-color theme_text_color #f2f7fc;
+@define-color theme_selected_bg_color #73c7ff;
+@define-color theme_selected_fg_color #000000;
+@define-color window_bg_color #000000;
+@define-color window_fg_color #f2f7fc;
+@define-color view_bg_color #080e16;
+@define-color view_fg_color #f2f7fc;
+@define-color headerbar_bg_color #080e16;
+@define-color headerbar_fg_color #f2f7fc;
+@define-color popover_bg_color #080e16;
+@define-color popover_fg_color #f2f7fc;
+@define-color card_bg_color #080e16;
+@define-color card_fg_color #f2f7fc;
+@define-color accent_bg_color #73c7ff;
+@define-color accent_fg_color #000000;
+@define-color accent_color #73c7ff;
+/* Sky Terminal: clear boundaries, flat controls and legible selections. */
+* { background-image: none; }
+window, window.background, dialog, .background, .view, scrolledwindow, listview,
+columnview, treeview, textview, textview text, .sidebar, .navigation-sidebar,
+placessidebar, notebook > header { background-image: none; background-color: #000000; color: #f2f7fc; }
+headerbar, .titlebar { background-image: none; background-color: #000000; color: #f2f7fc; border-bottom: 1px solid #29445c; }
+popover, menu, tooltip { background-image: none; background-color: #000000; color: #f2f7fc; border: 1px solid #29445c; border-radius: 0; }
+button { background-image: none; background-color: transparent; color: #f2f7fc; border-radius: 2px; border-color: transparent; box-shadow: none; }
+button:hover { background-color: #102a3e; border-color: #29445c; }
+button:checked, button.suggested-action, row:selected, selection { background-color: #73c7ff; color: #000000; }
+button:disabled { color: #5e7185; }
+entry, searchentry { background-image: none; border-radius: 2px; border: 1px solid #29445c; background-color: #000000; color: #f2f7fc; box-shadow: none; }
+entry:focus, searchentry:focus { border-color: #73c7ff; }
+switch:checked, scale highlight, progressbar progress { background-color: #73c7ff; border-color: #73c7ff; }
+placessidebar { border-right: 1px solid #29445c; }
+placessidebar row { padding: 6px 10px; border-bottom: 1px solid #101f2c; border-radius: 0; }
+placessidebar row:hover { background-color: #102a3e; }
+placessidebar row:selected { background-color: #17364d; color: #f2f7fc; border-left: 3px solid #73c7ff; }
+placessidebar row:selected label, placessidebar row:selected image { color: #f2f7fc; }
+.nautilus-list-view columnview > listview > row { border-bottom: 1px solid #142535; }
+.nautilus-list-view columnview > listview > row:selected { background-color: #17364d; color: #f2f7fc; border-bottom-color: #73c7ff; }
+.nautilus-grid-view gridview > child:selected { background-color: #17364d; color: #f2f7fc; outline: 1px solid #73c7ff; border-radius: 2px; }
+.nautilus-grid-view gridview > child:selected label { color: #f2f7fc; }
+
+/* Larger controls only in Nautilus; keep other applications at their own sizes. */
+window.nautilus-window headerbar button {
+    min-width: 28px;
+    min-height: 28px;
+    padding: 7px;
+}
+window.nautilus-window headerbar button image { -gtk-icon-size: 20px; }
+window.nautilus-window .nautilus-pathbar button {
+    min-height: 30px;
+    padding: 6px 10px;
+}
+window.nautilus-window placessidebar row { min-height: 32px; }
+
+/* File/folder entries are separate from the toolbar controls above. */
+window.nautilus-window .nautilus-list-view { font-size: 16px; }
+window.nautilus-window .nautilus-list-view columnview > listview > row {
+    min-height: 72px;
+}

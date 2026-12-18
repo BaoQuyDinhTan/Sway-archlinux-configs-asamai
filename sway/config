@@ -18,14 +18,16 @@ set $external HDMI-A-1
 ### 2. Output Configuration
 # ---------------------------------------------------------
 # Default wallpaper
-#output * bg "/mnt/windows/Anh linh tinh/wallpaper.png" fill
-output * bg "/mnt/windows/Anh linh tinh/Shorekeeper FRover Ocean @void_ling.jpg" fill
+# Landscape wallpaper and dark colors live in theme.conf.
+#output * bg "/mnt/windows/Anh linh tinh/Shorekeeper FRover Ocean @void_ling.jpg" fill
 # Laptop Screen (Left)
 output $laptop position 0 0
 
-# External Monitor (Right, 120Hz)
-output $external position 1920 0 mode 1920x1080@120Hz
+# External Monitor (Right, 100Hz)
+output $external position 1920 0 mode 1920x1080@100Hz
+# output $external position 1920 0 mode 2560x1440@180hz
 
+# output $external position 1920 0
 
 ### 3. Input Configuration
 # ---------------------------------------------------------
@@ -66,7 +68,7 @@ workspace 10 output $laptop
     # Start a terminal
     bindsym $mod+Return exec $term
     # Start launcher
-    bindsym $mod+space exec $menu -show drun -show-icons
+    bindsym $mod+space exec $menu -show-icons
     # Kill focused window
     bindsym $mod+Shift+q kill
     # Reload configuration
@@ -78,11 +80,13 @@ workspace 10 output $laptop
     # File Manager (Nautilus)
     bindsym $mod+e exec nautilus
     # Clipboard Manager (Cliphist)
-    bindsym $mod+v exec cliphist list | wofi --dmenu | cliphist decode | wl-copy
+    bindsym $mod+v exec ~/.config/sway/clipboard.sh
     # Display Switch Script
     bindsym $mod+Shift+p exec ~/.config/sway/switch_display.sh
-    # Lock Screen
-    bindsym $mod+Shift+l exec ~/.config/sway/lock.sh
+    # Lock with the landscape and clock; idle displays turn off after five minutes.
+    bindsym $mod+l exec ~/.config/sway/lock.sh
+    # Lock first, then suspend the laptop.
+    bindsym $mod+Shift+l exec ~/.config/sway/suspend.sh
 
 # --- Navigation (Focus) ---
     bindsym $mod+Left focus left
@@ -118,6 +122,14 @@ workspace 10 output $laptop
     # Cycle workspaces (Super+Tab)
     bindsym Mod4+Tab workspace next
     bindsym Mod4+Shift+Tab workspace prev
+
+    # --- Touchpad Gestures ---
+    # Keep horizontal workspace swipes on the current output.
+    bindgesture swipe:3:left workspace next_on_output
+    bindgesture swipe:3:right workspace prev_on_output
+
+    # Vertical swipe gestures are disabled.
+    # Scratchpad remains available through the keyboard bindings above.
 
 # --- Moving to Workspaces ---
     bindsym $mod+Shift+1 move container to workspace number 1
@@ -172,7 +184,7 @@ bindsym $mod+r mode "resize"
     bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
     bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
     # Screenshot
-    bindsym $mod+Shift+s exec grim -g "$(slurp)" - | wl-copy
+    bindsym $mod+Shift+s exec ~/.config/sway/screenshot.sh
 
 
 # --- Nightlight controls ---
@@ -182,10 +194,12 @@ bindsym $mod+Shift+m exec ~/.config/sway/nightlight.sh reset
 
 ### 6. Visuals & Bar
 # ---------------------------------------------------------
-default_border none
+include /home/asamai/.config/sway/theme.conf
+
+# Fixed Midnight Glass palette; the clock only shows the calendar.
 
 bar {
-    swaybar_command waybar
+    swaybar_command /home/asamai/.config/waybar/launch.sh
 }
 
 
@@ -203,16 +217,17 @@ exec wl-paste --watch cliphist store
 # Bluetooth Applet
 exec blueman-applet
 
-# Idle Daemon (Lock Screen & Power Management)
-# Ensure the path to lock.sh is correct
-exec swayidle -w \
-    #timeout 300 '/home/asamai/.config/sway/lock.sh' \
-    #timeout 600 'swaymsg "output * power off"' \
-    resume 'swaymsg "output * power on"' \
-    before-sleep '/home/asamai/.config/sway/lock.sh'
+# Lock before suspend. While locked and idle, switch off the displays to save power.
+exec /home/asamai/.config/sway/idle.sh
 
 # Mako - notification
 exec mako
 
 # Input remapper
 exec input-remapper-gtk -m
+
+# Sync environment variables to DBus for xdg-desktop-portal
+exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway
+
+# YouTube music island: one small pill with a hover / click card.
+exec_always /usr/bin/python3 /home/asamai/.config/waybar/music-island.py

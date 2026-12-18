@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=SwayFX Swipe Experiment
+Comment=SwayFX experimental interactive workspace swipe (flat theme)
+Exec=/home/asamai/.local/bin/sakura-swayfx-swipe-exp
+Type=Application
+DesktopNames=sway;wlroots;swayfx

@@ -1,0 +1,67 @@
+@import url("resource:///org/gtk/libgtk/theme/Adwaita/gtk-contained-dark.css");
+@define-color theme_bg_color #000000;
+@define-color theme_fg_color #f2f7fc;
+@define-color theme_selected_bg_color #73c7ff;
+@define-color theme_selected_fg_color #000000;
+
+* {
+    font-family: "Adwaita Sans", "Noto Sans", sans-serif;
+    font-size: 14px;
+    background-image: none;
+    text-shadow: none;
+    box-shadow: none;
+    border-radius: 0;
+}
+#login_window, #power_window {
+    background: rgba(8, 18, 30, 0.96);
+    color: #f2f7fc;
+    border: 1px solid #42627b;
+    border-radius: 22px;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.40);
+}
+#login_window { padding: 16px; }
+#login_window label { color: #f2f7fc; }
+#login_window label#user_label { font-size: 20px; font-weight: 600; }
+#content_frame, #buttonbox_frame { border: none; background: transparent; }
+#content_frame { border-radius: 16px 16px 0 0; }
+#buttonbox_frame { border-radius: 0 0 16px 16px; }
+#login_window entry, #login_window combobox button {
+    min-width: 280px;
+    min-height: 36px;
+    padding: 6px 14px;
+    background: #101f30;
+    color: #f2f7fc;
+    border: 1px solid #29445c;
+    caret-color: #73c7ff;
+    border-radius: 10px;
+}
+#login_window entry:focus, #login_window combobox button:focus {
+    border-color: #73c7ff;
+    box-shadow: 0 0 0 2px rgba(115, 199, 255, 0.16);
+}
+#login_window button, #power_window button {
+    min-height: 34px;
+    padding: 7px 20px;
+    background: #101f30;
+    color: #f2f7fc;
+    border: 1px solid #29445c;
+    font-weight: 600;
+    border-radius: 10px;
+}
+#login_window button:hover, #power_window button:hover { background: #17364d; border-color: #73c7ff; }
+#login_window #login_button { background: #73c7ff; color: #000000; border-color: #73c7ff; }
+#login_window #login_button label, #login_window #login_button image { color: #000000; }
+#login_window #login_button:hover { background: #b9e3ff; }
+#login_window #login_button:active { background: #52b5f5; }
+#login_window #cancel_button { color: #adc0d0; }
+#login_window #greeter_infobar { background: #173047; border-radius: 10px; }
+#panel_window, #panel_window menubar {
+    background: rgba(0, 0, 0, 0.90);
+    color: #f2f7fc;
+    border-bottom: 1px solid #29445c;
+}
+#panel_window menuitem { padding: 6px 12px; color: #f2f7fc; }
+#panel_window menuitem:hover { background: #17364d; }
+menu { background: #000000; color: #f2f7fc; border: 1px solid #29445c; }
+menuitem:hover { background: #17364d; }
+separator { background: #29445c; min-height: 1px; }

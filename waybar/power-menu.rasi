@@ -1,0 +1,14 @@
+* {
+    font: "JetBrainsMono Nerd Font Mono 12";
+    background-color: #000000;
+    text-color: #fff7fb;
+    border-color: #4a303f;
+}
+window { width: 440px; border: 1px; padding: 16px; }
+mainbox { children: [inputbar, listview]; spacing: 12px; }
+inputbar { children: [prompt]; padding: 4px 8px 12px; }
+prompt { text-color: #f2b8d2; }
+listview { lines: 3; fixed-height: false; scrollbar: false; spacing: 4px; }
+element { padding: 12px; border-radius: 4px; }
+element selected { background-color: #34202b; }
+element-text { background-color: transparent; text-color: inherit; }
