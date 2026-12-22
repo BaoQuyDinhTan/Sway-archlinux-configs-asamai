@@ -1,8 +1,8 @@
 #!/bin/sh
-# Keep the system Sway executable intact; use the isolated effects build.
+# Main Sway session launcher: isolated SwayFX build with the flat swipe profile.
 if [ -n "${SWAYSOCK:-}" ] && [ -S "$SWAYSOCK" ]; then
     printf '%s\n' 'Log out of the current Sway desktop first, then run sakura-swayfx from a TTY.' >&2
     exit 1
 fi
 export LD_LIBRARY_PATH="$HOME/.local/opt/sakura-swayfx/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-exec "$HOME/.local/opt/sakura-swayfx/bin/sway" --config "$HOME/.config/desktop-theme/swayfx.conf" "$@"
+exec "$HOME/.local/opt/sakura-swayfx/bin/sway" --config "$HOME/.config/sway/swayfx.conf" "$@"

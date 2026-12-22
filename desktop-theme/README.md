@@ -27,22 +27,18 @@ VS Code retains the smooth cursor and scrolling settings from the previous setup
 **Super + V** the clipboard picker. There is no theme switching. To reapply the
 fixed styling manually, use `~/.local/bin/theme dark`.
 
-## Glass effects
+## SwayFX session
 
-The current standard Sway session supports tinted transparency and UI gradients.
-The isolated [SwayFX](https://github.com/wlrfx/swayfx) build adds background blur,
-soft shadows, and 220 ms window opening/closing animations. The prepared profile
-is `swayfx.conf`. Tiled apps stay borderless and fill the available screen;
-floating dialogs and popups can use rounded corners.
+The Sway login session starts the isolated [SwayFX](https://github.com/wlrfx/swayfx)
+build through `~/.local/bin/sakura-swayfx` with the flat profile
+`~/.config/sway/swayfx.conf`.
 
-To use that profile, save your work, log out to a TTY, and run:
-
-```sh
-~/.local/bin/sakura-swayfx
-```
-
-SwayFX provides a frosted-glass effect, rather than physical glass refraction.
-The system Sway installation is unchanged.
+Interactive three-finger horizontal swipes follow the finger and cycle
+workspaces only on the current output. Vertical three-finger swipe bindings are
+disabled. Blur, shadows, rounded corners, and gradients stay off on this profile,
+so the flat black/pink theme is preserved. The older optional effects profile
+remains in this folder as `swayfx.conf`, but the main launcher no longer loads
+it, and the system Sway package is unchanged.
 
 ## Backup
 

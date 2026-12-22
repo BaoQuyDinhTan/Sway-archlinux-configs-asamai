@@ -1,9 +1,0 @@
-#!/bin/sh
-# Experimental interactive-swipe SwayFX session launcher.
-# Uses its own prefix and flat profile; leaves the working Sway/SwayFX install untouched.
-if [ -n "${SWAYSOCK:-}" ] && [ -S "$SWAYSOCK" ]; then
-    printf '%s\n' 'Log out of the current Sway desktop first, then choose "SwayFX Swipe Experiment" or run sakura-swayfx-swipe-exp from a TTY.' >&2
-    exit 1
-fi
-export LD_LIBRARY_PATH="$HOME/.local/opt/sakura-swayfx-swipe-exp/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-exec "$HOME/.local/opt/sakura-swayfx-swipe-exp/bin/sway" --config "$HOME/.config/sway/swayfx-swipe-exp.conf" "$@"

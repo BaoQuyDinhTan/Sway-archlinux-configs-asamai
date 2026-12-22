@@ -1,12 +1,11 @@
 # Custom SwayFX interactive workspace swipe build
 
-The active session uses the flat profile
-`~/.config/sway/swayfx-swipe-exp.conf`, launched by
-`~/.local/bin/sakura-swayfx-swipe-exp`:
+The main `Sway` session uses the flat profile
+`~/.config/sway/swayfx.conf`, launched by `~/.local/bin/sakura-swayfx`:
 
-- Installed prefix: `~/.local/opt/sakura-swayfx-swipe-exp/`
+- Installed prefix: `~/.local/opt/sakura-swayfx/`
 - Build prefix used locally: `~/.local/src/sakura-swayfx/build-swipe-exp/`
-- Configuration keys in `swayfx-swipe-exp.conf`:
+- Configuration keys in `swayfx.conf`:
 
 ```text
 animation_duration_ms 180
@@ -16,8 +15,22 @@ workspace_swipe_threshold 0.5
 workspace_swipe_velocity_threshold 0.8
 ```
 
-The production build intentionally excludes the test hook. Blur, rounded
-corners, and shadows are not enabled, keeping the flat black/pink appearance.
+The shared `~/.config/sway/config` stays stock-Sway compatible. The SwayFX
+profile adds only the animation and swipe settings above. The production build
+intentionally excludes the test hook. Blur, rounded corners, and shadows are
+not enabled, keeping the flat black/pink appearance.
+
+## System login entry
+
+LightDM only scans the system session directory. Point the existing `Sway`
+entry at the launcher and remove the old experimental entry:
+
+```sh
+sudo install -m 0644 ~/.local/share/wayland-sessions/sway.desktop \
+  /usr/share/wayland-sessions/sway.desktop
+sudo rm -f /usr/share/wayland-sessions/sway-swipe-exp.desktop
+printf '[Desktop]\nSession=sway\n' > ~/.dmrc
+```
 
 ## Local source revisions
 

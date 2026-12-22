@@ -1,6 +1,6 @@
 [Desktop Entry]
 Name=Sway
-Comment=Sway with SakuraFX interactive per-output workspace swipe
-Exec=/home/asamai/.local/bin/sakura-swayfx-swipe-exp
+Comment=Sway with SakuraFX flat theme and interactive per-output workspace swipe
+Exec=/home/asamai/.local/bin/sakura-swayfx
 Type=Application
 DesktopNames=sway;wlroots;swayfx
