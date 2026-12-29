@@ -23,8 +23,8 @@ set $external HDMI-A-1
 # Laptop Screen (Left)
 output $laptop position 0 0
 
-# External Monitor (Right, 100Hz)
-output $external position 1920 0 mode 1920x1080@100Hz
+# External Monitor (Right; mode comes from the advertised preferred timing)
+output $external position 1920 0
 # output $external position 1920 0 mode 2560x1440@180hz
 
 # output $external position 1920 0
@@ -83,6 +83,8 @@ workspace 10 output $laptop
     bindsym $mod+v exec ~/.config/sway/clipboard.sh
     # Display Switch Script
     bindsym $mod+Shift+p exec ~/.config/sway/switch_display.sh
+    # Power profile menu (same Waybar selector; left-click opens it too)
+    bindsym $mod+Shift+b exec /usr/bin/python3 /home/asamai/.config/waybar/power-profile.py --menu
     # Lock with the landscape and clock; idle displays turn off after five minutes.
     bindsym $mod+l exec ~/.config/sway/lock.sh
     # Lock first, then suspend the laptop.
@@ -205,6 +207,9 @@ bar {
 
 ### 7. Autostart (Exec)
 # ---------------------------------------------------------
+# Tahoe login screen: after LightDM autologin, lock first with the video locker.
+exec /home/asamai/.config/sway/lock-on-login.sh
+
 # Authentication Agent
 exec /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
 
@@ -219,6 +224,9 @@ exec blueman-applet
 
 # Lock before suspend. While locked and idle, switch off the displays to save power.
 exec /home/asamai/.config/sway/idle.sh
+
+# Choose the highest advertised refresh at each external display's preferred resolution.
+exec_always /home/asamai/.config/sway/display_mode.py --watch
 
 # Mako - notification
 exec mako

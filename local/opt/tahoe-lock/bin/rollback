@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+
+# The running idle daemon checks this selector on each timeout. Removing it
+# routes subsequent locks and timeouts to legacy without restarting swayidle.
+rm -f -- "$HOME/.config/sway/tahoe-lock.enabled"

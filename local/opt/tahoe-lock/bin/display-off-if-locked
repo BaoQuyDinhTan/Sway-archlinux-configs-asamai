@@ -1,0 +1,6 @@
+#!/bin/sh
+if { [ -f "$HOME/.config/sway/tahoe-lock.enabled" ] &&
+    "$HOME/.local/opt/tahoe-lock/bin/sway-video-lock" status >/dev/null; } ||
+    pgrep -u "$(id -u)" -x "swaylock|gtklock" >/dev/null; then
+    exec swaymsg "output * power off"
+fi

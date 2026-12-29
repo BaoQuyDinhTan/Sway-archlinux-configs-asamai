@@ -1,6 +1,6 @@
 #!/bin/sh
 exec swayidle -w \
-    timeout 300 'pgrep -u "$(id -u)" -x "swaylock|gtklock" >/dev/null && swaymsg "output * power off"' \
+    timeout 300 '"'"$HOME"'/.local/opt/tahoe-lock/bin/display-off-if-locked"' \
         resume 'swaymsg "output * power on"' \
-    before-sleep '/home/asamai/.config/sway/lock.sh' \
+    before-sleep '"'"$HOME"'/.config/sway/lock.sh" before-sleep' \
     after-resume 'swaymsg "output * power on"'

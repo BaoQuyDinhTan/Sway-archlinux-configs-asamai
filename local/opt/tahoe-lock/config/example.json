@@ -1,0 +1,30 @@
+{
+  "media": {
+    "native": {
+      "video": "../assets/tahoe-day/tahoe-day-1920x1200p60-hevc10.mp4",
+      "still": "../locker/assets/tahoe-day-1200p-still.png"
+    },
+    "wide": {
+      "video": "../assets/tahoe-day/tahoe-day-1440p60-hevc10.mp4",
+      "still": "../locker/assets/tahoe-day-wide-still.png"
+    }
+  },
+  "reducedMotion": false,
+  "output": {
+    "preferred": "eDP-1",
+    "animateAll": true,
+    "wideAspectThreshold": 1.7
+  },
+  "power": {
+    "ac": {
+      "power-saver": { "mode": "still" },
+      "balanced": { "mode": "video" },
+      "performance": { "mode": "video" }
+    },
+    "battery": {
+      "power-saver": { "mode": "still" },
+      "balanced": { "mode": "still" },
+      "performance": { "mode": "still" }
+    }
+  }
+}

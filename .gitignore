@@ -13,4 +13,13 @@ desktop-theme/wallpaper-alternatives/
 network-menu/backup-*/
 network-menu/latest-backup
 gtklock/avatar.jpeg
+sway/backups/
+local/opt/tahoe-lock/assets/
+local/opt/tahoe-lock/locker/assets/*.png
+local/opt/tahoe-lock/locker/assets/fonts/Nunito-Variable.ttf
+local/opt/tahoe-lock/matched-qt/
+local/opt/tahoe-lock/runtime/
+local/opt/tahoe-lock/build/
+local/opt/tahoe-lock/cache/
+local/opt/tahoe-lock/evidence/
 *.bak-*

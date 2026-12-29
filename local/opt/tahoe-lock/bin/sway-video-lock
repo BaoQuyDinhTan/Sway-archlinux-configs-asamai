@@ -1,0 +1,248 @@
+#!/usr/bin/env python3
+"""Start or inspect the isolated Tahoe locker for the current Sway session."""
+import argparse
+import fcntl
+import hashlib
+import json
+import os
+import pathlib
+import pwd
+import resource
+import socket
+import stat
+import struct
+import subprocess
+import sys
+import time
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+RUNTIME = ROOT / "runtime/usr"
+QT = ROOT / "matched-qt/usr"
+LOCKER = RUNTIME / "bin/quickshell"
+COMMAND = [str(LOCKER), "--path", str(ROOT / "locker/shell.qml"), "--no-duplicate",
+           "--no-color", "--log-times", "--no-detailed-logs",
+           "--log-rules", "quickshell.service.pam.debug=false"]
+PHASES = {"starting", "secure", "releasing"}
+
+
+def state_directory():
+    runtime = pathlib.Path(os.environ["XDG_RUNTIME_DIR"])
+    if not runtime.is_absolute() or not runtime.is_dir():
+        raise ValueError("XDG_RUNTIME_DIR must be an absolute runtime directory")
+    info = runtime.stat()
+    if info.st_uid != os.getuid() or info.st_mode & 0o077:
+        raise ValueError("XDG_RUNTIME_DIR must be private to this user")
+
+    sockets = (pathlib.Path(os.environ["SWAYSOCK"]),
+               runtime / os.environ["WAYLAND_DISPLAY"])
+    session = []
+    peers = []
+    for path in sockets:
+        info = path.stat()
+        if not path.is_absolute() or not stat.S_ISSOCK(info.st_mode) or info.st_uid != os.getuid():
+            raise ValueError("expected user-owned Sway and Wayland sockets")
+        with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as connection:
+            connection.settimeout(0.25)
+            connection.connect(str(path))
+            credentials = connection.getsockopt(socket.SOL_SOCKET, socket.SO_PEERCRED,
+                                                struct.calcsize("3i"))
+        peer, uid, _ = struct.unpack("3i", credentials)
+        if uid != os.getuid() or peer <= 1:
+            raise ValueError("unexpected compositor socket peer")
+        session.append((str(path), info.st_dev, info.st_ino))
+        peers.append(peer)
+    if peers[0] != peers[1]:
+        raise ValueError("Sway and Wayland sockets belong to different processes")
+    key = hashlib.sha256(json.dumps(session).encode()).hexdigest()[:24]
+    directory = runtime / f"tahoe-lock-{key}"
+    directory.mkdir(mode=0o700, exist_ok=True)
+    info = directory.lstat()
+    if not stat.S_ISDIR(info.st_mode) or info.st_uid != os.getuid() or info.st_mode & 0o077:
+        raise ValueError("invalid locker state directory")
+    return directory, peers[0]
+
+
+def read_process(pid):
+    fields = pathlib.Path(f"/proc/{pid}/stat").read_text().rsplit(") ", 1)[1].split()
+    if fields[0] in {"Z", "X", "x"}:
+        raise ProcessLookupError(pid)
+    return fields[19], fields[0]
+
+
+def live_record(directory):
+    try:
+        record = json.loads((directory / "identity.json").read_text())
+        pid, start = record["pid"], record["start"]
+        if type(pid) is not int or pid <= 1 or read_process(pid)[0] != start:
+            return None
+        proc = pathlib.Path(f"/proc/{pid}")
+        if (proc / "exe").readlink() != LOCKER:
+            return None
+        if (proc / "cmdline").read_bytes().split(b"\0") != [os.fsencode(a) for a in COMMAND] + [b""]:
+            return None
+        marker = os.fsencode("TAHOE_LOCK_STATE_DIR=" + str(directory))
+        if marker not in (proc / "environ").read_bytes().split(b"\0"):
+            return None
+        if read_process(pid)[0] == start:
+            return record
+    except (OSError, ValueError, KeyError, TypeError, IndexError):
+        pass
+    return None
+
+
+def status(directory):
+    record = live_record(directory)
+    if record is None:
+        return "inactive", None
+    try:
+        with (directory / "phase").open() as phase_file:
+            phase = phase_file.readline(32).strip()
+            info = os.fstat(phase_file.fileno())
+    except OSError:
+        return "starting", None
+    try:
+        if live_record(directory) != record:
+            return "inactive", None
+        stopped = read_process(record["pid"])[1] in {"T", "t"}
+    except OSError:
+        return "inactive", None
+    if stopped:
+        return "starting", None
+    if phase == "secure" and not 0 <= time.time_ns() - info.st_mtime_ns < 1_000_000_000:
+        phase = "starting"
+    return (phase if phase in PHASES else "starting"), (info.st_ino, info.st_mtime_ns)
+
+
+def episode_environment(directory, compositor, before_sleep):
+    env = os.environ.copy()
+    user = pwd.getpwuid(os.getuid()).pw_name
+    env.pop("TAHOE_ISOLATED_PAM", None)
+    test_pam = env.pop("TAHOE_PAM_DIR", "")
+    test_service = env.pop("TAHOE_PAM_CONFIG", "")
+    test_mode = env.pop("TAHOE_LOCK_TEST", "") == "1"
+    if test_pam or test_service or test_mode:
+        runtime = directory.parent.resolve()
+        compositor_env = pathlib.Path(f"/proc/{compositor}/environ").read_bytes().split(b"\0")
+        if not (test_mode and runtime.is_relative_to(ROOT / "evidence")
+                and b"WLR_BACKENDS=headless" in compositor_env
+                and os.fsencode(f"XDG_RUNTIME_DIR={runtime}") in compositor_env):
+            raise ValueError("test PAM is only available in the isolated headless test session")
+        pam_directory = pathlib.Path(test_pam).resolve(strict=True)
+        if not pam_directory.is_relative_to(runtime) or not pam_directory.is_dir():
+            raise ValueError("test PAM directory must be inside the isolated runtime directory")
+        if not test_service or pathlib.Path(test_service).name != test_service:
+            raise ValueError("invalid test PAM service name")
+        env.update(TAHOE_PAM_DIR=str(pam_directory), TAHOE_PAM_CONFIG=test_service,
+                   TAHOE_ISOLATED_PAM="1",
+                   DBUS_SESSION_BUS_ADDRESS=f"unix:path={runtime / 'no-session-bus'}")
+    for name in ("WAYLAND_DEBUG", "QT_IM_MODULES", "QT_LOGGING_RULES", "WAYLAND_SOCKET", "I3SOCK",
+                 "QT_WAYLAND_SHELL_INTEGRATION", "QS_CONFIG_PATH", "QS_CONFIG_NAME"):
+        env.pop(name, None)
+    env.update({
+        "TAHOE_LOCK_STATE_DIR": str(directory),
+        "TAHOE_LOCK_START_SUSPENDED": "1" if before_sleep else "0",
+        "TAHOE_LOCK_CONFIG": os.path.abspath(env.get("TAHOE_LOCK_CONFIG") or ROOT / "config/example.json"),
+        "TAHOE_SWAYMSG": (env.get("TAHOE_SWAYMSG") if test_mode else None) or str(
+            pathlib.Path.home() / ".local/opt/sakura-swayfx/bin/swaymsg"),
+        "LD_LIBRARY_PATH": f"{QT / 'lib'}:{RUNTIME / 'lib'}",
+        "QML_IMPORT_PATH": f"{ROOT / 'build/qml'}:{QT / 'lib/qt6/qml'}:{RUNTIME / 'lib/qt6/qml'}",
+        "QT_PLUGIN_PATH": str(QT / "lib/qt6/plugins"),
+        "XDG_CACHE_HOME": str(ROOT / "cache"),
+        "XDG_STATE_HOME": str(ROOT / "state"),
+        "QS_DISABLE_FILE_WATCHER": "1",
+        "QS_DISABLE_CRASH_HANDLER": "1",
+        "QT_QPA_PLATFORM": "wayland",
+        "QT_IM_MODULE": "compose",
+        "QT_MEDIA_BACKEND": "ffmpeg",
+        "USER": user,
+        "LOGNAME": user,
+    })
+    return env
+
+
+def publish_start(directory, pid):
+    record = {"pid": pid, "start": read_process(pid)[0]}
+    temporary = directory / "identity.tmp"
+    temporary.write_text(json.dumps(record) + "\n")
+    temporary.replace(directory / "identity.json")
+
+
+def start(directory, compositor, guard, foreground, before_sleep):
+    env = episode_environment(directory, compositor, before_sleep)
+    wait_ms = int(os.environ.get("TAHOE_LOCK_WAIT_MS", "3000"))
+    deadline = time.monotonic() + max(100, min(wait_ms, 4500)) / 1000
+    while True:
+        try:
+            fcntl.flock(guard, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            break
+        except BlockingIOError:
+            if time.monotonic() >= deadline:
+                return 1
+            time.sleep(0.025)
+
+    current, prior_revision = status(directory)
+    child = None
+    if current == "inactive":
+        (directory / "phase").write_text("starting\n")
+        resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+        if foreground:
+            publish_start(directory, os.getpid())
+            # The guard closes on exec; the instance record tracks this PID.
+            os.execve(LOCKER, COMMAND, env)
+        with (directory / "locker.log").open("wb") as log:
+            child = subprocess.Popen(
+                COMMAND, env=env, stdin=subprocess.DEVNULL, stdout=log,
+                stderr=subprocess.STDOUT, close_fds=True, start_new_session=True,
+            )
+        publish_start(directory, child.pid)
+
+    while time.monotonic() < deadline:
+        current, revision = status(directory)
+        if current == "secure" and revision != prior_revision:
+            return 0
+        if (child is not None and child.poll() is not None) or current == "releasing":
+            break
+        time.sleep(0.025)
+    acquired = False
+    if live_record(directory):
+        try:
+            acquired = "acquired" in (directory / "phase").read_text().splitlines()[2:]
+        except OSError:
+            pass
+    detail = "compositor lock acquired; presentation not confirmed" if acquired \
+        else "lock readiness could not be confirmed"
+    print(f"sway-video-lock: {detail}", file=sys.stderr)
+    return 1
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("action", choices=("start", "status", "episode", "before-sleep"),
+                        nargs="?", default="start")
+    action = parser.parse_args().action
+    os.umask(0o077)
+    try:
+        directory, compositor = state_directory()
+        if action == "status":
+            phase, prior = status(directory)
+            if phase == "secure":
+                deadline = time.monotonic() + 0.65
+                while time.monotonic() < deadline:
+                    phase, revision = status(directory)
+                    if phase != "secure" or revision != prior:
+                        break
+                    time.sleep(0.025)
+                else:
+                    phase = "starting"
+            print(phase)
+            return 0 if phase == "secure" else 1
+        with (directory / "guard").open("ab") as guard:
+            return start(directory, compositor, guard, foreground=action == "episode",
+                         before_sleep=action == "before-sleep")
+    except (OSError, ValueError, KeyError) as error:
+        print(f"sway-video-lock: {error}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

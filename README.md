@@ -16,6 +16,11 @@ Backup of my Arch Linux Sway / SwayFX desktop setup.
 - **Interactive swipe:** the flat SwayFX profile enables follow-finger workspace
   slides with normalized distance/velocity thresholds. See
   [`docs/SWAYFX-SETUP.md`](docs/SWAYFX-SETUP.md) for the custom build details.
+- **Lock screen:** macOS Tahoe-inspired Quickshell video lock screen in
+  `local/opt/tahoe-lock/` with rounded glass clock (Nunito OFL), circular
+  avatar, PAM authentication (`/etc/pam.d/swaylock`), and automatic fallback to
+  the legacy GTKLock/swaylock chain. On boot, LightDM autologin enters Sway and
+  `sway/lock-on-login.sh` locks immediately.
 
 ## Repository layout
 
@@ -33,6 +38,7 @@ Backup of my Arch Linux Sway / SwayFX desktop setup.
 | `nwg-look/` | `~/.config/nwg-look/` |
 | `desktop-theme/` | `~/.config/desktop-theme/` scripts, login assets, wallpapers |
 | `local/bin/` | `~/.local/bin/` Sakura SwayFX launcher |
+| `local/opt/tahoe-lock/` | `~/.local/opt/tahoe-lock/` Tahoe video lock screen QML, hooks, launcher, LightDM autologin scripts, and OFL fonts |
 | `local/share/wayland-sessions/` | LightDM session `.desktop` entry |
 
 ## Restore
@@ -74,3 +80,7 @@ printf '[Desktop]\nSession=sway\n' > ~/.dmrc
   personal `gtklock/avatar.jpeg`.
 - The SwayFX binary/source tree itself; only configs, the launcher, and build
   notes are stored in this repository.
+- Large/local Tahoe lock screen runtime and media files (`assets/`, derived
+  still PNGs, private Quickshell/Qt runtime, compiled QML plugin, shader
+  caches, and test evidence); only QML, scripts, configs, OFL fonts, and docs
+  are tracked here.
